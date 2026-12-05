@@ -36,7 +36,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && na
 let requestType = 'event';
 const form = document.querySelector('#request-form');
 const result = document.querySelector('#request-result');
-const status = document.querySelector('#request-status');
+const requestStatus = document.querySelector('#request-status');
 function setRequestType(type) {
   requestType = type;
   document.querySelectorAll('[data-request]').forEach(button => button.setAttribute('aria-pressed', button.dataset.request === type));
@@ -44,7 +44,7 @@ function setRequestType(type) {
   document.querySelector('#service-options').hidden = type === 'food';
   const quantityLabel = document.querySelector('#quantity-label');
   quantityLabel.firstChild.textContent = type === 'food' ? 'Approximate servings' : 'Number of guests';
-  form.hidden = false; result.hidden = true; status.textContent = '';
+  form.hidden = false; result.hidden = true; requestStatus.textContent = '';
 }
 document.querySelectorAll('[data-request]').forEach(button => button.addEventListener('click', () => setRequestType(button.dataset.request)));
 document.querySelectorAll('[data-path]').forEach(link => link.addEventListener('click', () => setRequestType(link.dataset.path)));
@@ -58,13 +58,13 @@ form.addEventListener('submit', event => {
   lines.push('', 'Dishes, dietary needs, allergies and questions:', data.get('details').trim(), '', 'Please let me know about availability, pricing and next steps.');
   document.querySelector('#request-message').value = lines.join('\n');
   form.hidden = true; result.hidden = false;
-  status.textContent = 'Preview created on this device. Your request has not been sent.';
+  requestStatus.textContent = 'Preview created on this device. Your request has not been sent.';
   document.querySelector('#request-message').focus();
 });
-document.querySelector('#edit-request').addEventListener('click', () => { result.hidden = true; form.hidden = false; status.textContent = ''; form.elements.name.focus(); });
+document.querySelector('#edit-request').addEventListener('click', () => { result.hidden = true; form.hidden = false; requestStatus.textContent = ''; form.elements.name.focus(); });
 document.querySelector('#copy-request').addEventListener('click', async () => {
   const message = document.querySelector('#request-message');
-  try { await navigator.clipboard.writeText(message.value); status.textContent = 'Copied! Your request has not been sent. Paste it into a message when the chef’s contact method is available.'; }
-  catch { message.focus(); message.select(); status.textContent = 'Select and copy the message above using your device’s copy command. Your request has not been sent.'; }
+  try { await navigator.clipboard.writeText(message.value); requestStatus.textContent = 'Copied! Your request has not been sent. Paste it into a message when the chef’s contact method is available.'; }
+  catch { message.focus(); message.select(); requestStatus.textContent = 'Select and copy the message above using your device’s copy command. Your request has not been sent.'; }
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
